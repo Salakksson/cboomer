@@ -458,14 +458,14 @@ static void handle_buttonpress(XButtonEvent *be, App *app) {
         if (ctrl_pressed && app->state.flashlight.enabled) {
             app->state.flashlight.delta_radius -= app->config.initial_delta_radius;
         } else {
-            app->state.camera.delta_scale += app->config.scroll_speed;
+            app->state.camera.delta_scale += app->state.camera.scale * app->config.scroll_speed;
             app->state.camera.scale_pivot = app->state.mouse.curr;
         }
     } else if (be->button == app->config.button_zoom_out) {
         if (ctrl_pressed && app->state.flashlight.enabled) {
             app->state.flashlight.delta_radius += app->config.initial_delta_radius;
         } else {
-            app->state.camera.delta_scale -= app->config.scroll_speed;
+            app->state.camera.delta_scale -= app->state.camera.scale * app->config.scroll_speed / 1.3f;
             app->state.camera.scale_pivot = app->state.mouse.curr;
         }
     }
